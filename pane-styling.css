@@ -1,0 +1,237 @@
+/* Pane Styling Enhancement for VS Code
+ * Improves the visual appearance of sidebar panes and search
+ */
+
+/* Pane Header Styling */
+.pane-header {
+    border-radius: 8px !important;
+    margin: 4px 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+    border: none !important;
+    transition: all 0.2s ease-out !important;
+    background-image: linear-gradient(to right, rgba(60, 60, 80, 0.6), rgba(42, 43, 56, 0.8)) !important;
+}
+
+.pane-header:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+}
+
+.pane-header.expanded {
+    background-image: linear-gradient(to right, rgba(60, 60, 80, 0.9), rgba(42, 43, 56, 1)) !important;
+    border-bottom: 1px solid rgba(188, 154, 188, 0.25) !important;
+}
+
+/* Pane Title Styling */
+.pane-header h3.title {
+    font-family: 'Geist Mono', monospace !important;
+    font-size: 12px !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    color: #bc9abc !important;
+}
+
+/* Pane Icons */
+.pane-header .icon {
+    color: #bc9abc !important;
+    margin-right: 6px !important;
+}
+
+/* Twisty (expand/collapse arrow) Styling */
+.twisty-container {
+    color: #bc9abc !important;
+    opacity: 0.8 !important;
+    transition: transform 0.2s ease-out !important;
+}
+
+.pane-header:hover .twisty-container {
+    opacity: 1 !important;
+}
+
+.twisty-container.codicon-view-pane-container-expanded {
+    transform: rotate(90deg) !important;
+}
+
+/* Pane Body Container */
+.pane-body {
+    padding: 6px 4px !important;
+    background: transparent !important;
+}
+
+/* Pane Action Icons */
+.pane-header .actions .codicon {
+    opacity: 0.6 !important;
+    transition: all 0.2s ease !important;
+    color: #bc9abc !important;
+}
+
+.pane-header .actions .codicon:hover {
+    opacity: 1 !important;
+    transform: scale(1.1) !important;
+}
+
+/* Search Pane Specific Styling */
+.search-view .search-widget .input-box,
+.search-view .search-widget .monaco-inputbox {
+    border-radius: 10px !important;
+    background-color: rgba(30, 30, 40, 0.4) !important;
+    padding: 4px 8px !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid rgba(188, 154, 188, 0.15) !important;
+    transition: all 0.2s ease !important;
+}
+
+.search-view .search-widget .input-box:focus-within,
+.search-view .search-widget .monaco-inputbox:focus-within {
+    border-color: rgba(188, 154, 188, 0.4) !important;
+    box-shadow: 0 0 0 1px rgba(188, 154, 188, 0.2) !important;
+}
+
+.search-view .search-widget input::placeholder {
+    color: rgba(255, 255, 255, 0.3) !important;
+    font-style: italic !important;
+}
+
+/* Search Result Items */
+.search-view .monaco-list .monaco-list-row {
+    border-radius: 4px !important;
+    margin: 2px 4px !important;
+    transition: all 0.15s ease !important;
+}
+
+.search-view .monaco-list .monaco-list-row:hover {
+    background-color: rgba(188, 154, 188, 0.1) !important;
+    transform: translateX(2px) !important;
+}
+
+.search-view .monaco-list .monaco-list-row.focused {
+    background-color: rgba(188, 154, 188, 0.15) !important;
+    border-left: 2px solid #bc9abc !important;
+}
+
+.search-view .monaco-list .monaco-list-row.selected {
+    background-color: rgba(188, 154, 188, 0.2) !important;
+}
+
+/* Search View Labels */
+.search-view .search-widget .monaco-inputbox > .wrapper > .input,
+.search-view .file-types .monaco-inputbox > .wrapper > .input {
+    font-family: 'Geist Mono', monospace !important;
+    font-size: 13px !important;
+    color: #fff !important;
+}
+
+/* Replace Input */
+.search-view .search-widget .replace-input {
+    margin-top: 6px !important;
+    opacity: 0.8 !important;
+    transition: opacity 0.2s ease !important;
+}
+
+.search-view .search-widget .replace-input:focus-within {
+    opacity: 1 !important;
+}
+
+/* File Explorer Pane Enhancements */
+.explorer-folders-view .monaco-list-row {
+    transition: padding-left 0.15s ease-out !important;
+    border-radius: 4px !important;
+    margin: 1px 4px !important;
+}
+
+.explorer-folders-view .monaco-list-row:hover {
+    padding-left: 4px !important;
+    background-color: rgba(188, 154, 188, 0.08) !important;
+}
+
+.explorer-folders-view .monaco-list-row.selected {
+    border-left: 2px solid #bc9abc !important;
+    padding-left: 5px !important;
+}
+
+/* Folder/File Icons */
+.explorer-folders-view .monaco-list-row .monaco-tl-twistie {
+    color: #bc9abc !important;
+}
+
+/* File Animation */
+.explorer-folders-view .monaco-list-row {
+    animation: slideInFiles 0.3s ease-out;
+}
+
+@keyframes slideInFiles {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Create new sections like when right-clicking */
+.monaco-menu {
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(188, 154, 188, 0.15) !important;
+    background-image: linear-gradient(#3c3c50 0%, #2a2b38 100%) !important;
+    backdrop-filter: blur(3px) !important;
+    padding: 4px 0 !important;
+}
+
+.monaco-menu .action-item {
+    margin: 2px 4px !important;
+}
+
+.monaco-menu .action-item:hover {
+    background-color: rgba(188, 154, 188, 0.15) !important;
+    border-radius: 4px !important;
+}
+
+.monaco-menu .action-menu-item {
+    padding: 4px 8px !important;
+    transition: all 0.15s ease !important;
+}
+
+/* Improved timeline view */
+.pane-header.timeline-view {
+    background-image: linear-gradient(to right, rgba(50, 50, 70, 0.8), rgba(42, 43, 56, 0.9)) !important;
+}
+
+/* Outline view enhancements */
+.outline-view .monaco-list-row {
+    transition: all 0.15s ease-out !important;
+    border-radius: 4px !important;
+    margin: 1px 4px !important;
+}
+
+.outline-view .monaco-list-row:hover {
+    background-color: rgba(188, 154, 188, 0.1) !important;
+    transform: translateX(2px) !important;
+}
+
+/* Section headers */
+.title-actions {
+    opacity: 0.6 !important;
+    transition: opacity 0.2s ease !important;
+}
+
+.pane-header:hover .title-actions {
+    opacity: 1 !important;
+}
+
+/* Global shadowing for panes */
+.part.sidebar {
+    background-image: linear-gradient(rgba(30, 34, 39, 1), rgba(25, 28, 32, 1)) !important;
+}
+
+/* File explorer tree indents */
+.monaco-tl-indent {
+    border-color: rgba(188, 154, 188, 0.1) !important;
+}
+
+.monaco-list.list_id_2 .monaco-tl-indent > .indent-guide.active {
+    border-color: rgba(188, 154, 188, 0.5) !important;
+    box-shadow: 0 0 1px rgba(188, 154, 188, 0.2) !important;
+}

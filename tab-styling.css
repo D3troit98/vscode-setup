@@ -1,0 +1,178 @@
+/* Tab Bar Styling */
+.tabs-container {
+    height: 45px !important;
+    padding: 0 8px !important;
+    background-color: #1e1e2e !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Individual Tab Styling */
+.tab {
+    margin-right: 6px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    padding: 0 12px !important;
+    border: none !important;
+    background-color: rgba(70, 70, 90, 0.2) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Remove default tab borders */
+.tab[style*="border-right"] {
+    border-right: none !important;
+}
+
+/* Active Tab */
+.tab.active, .tab.selected {
+    background-color: rgba(188, 154, 188, 0.15) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Custom active tab indicator */
+.tab.active::after, .tab.selected::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 2px;
+    background-color: #bc9abc !important;
+    border-radius: 2px;
+}
+
+/* Hover effect for tabs */
+.tab:hover:not(.active):not(.selected) {
+    background-color: rgba(188, 154, 188, 0.08) !important;
+}
+
+/* Tab labels */
+.monaco-icon-label {
+    font-family: 'Geist Mono', monospace !important;
+    font-size: 12px !important;
+}
+
+/* Active tab label */
+.tab.active .label-name, .tab.selected .label-name {
+    color: #bc9abc !important;
+    font-weight: 500 !important;
+}
+
+/* Tab close button */
+.tab .codicon-close {
+    opacity: 0.4 !important;
+    border-radius: 50% !important;
+    width: 16px !important;
+    height: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Tab close button hover */
+.tab .codicon-close:hover {
+    opacity: 1 !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Editor Group Header (Title bar) */
+.title.tabs {
+    background-color: #1e1e2e !important;
+    border: none !important;
+    height: 45px !important;
+}
+
+/* Hide default tab border bottom */
+.tab-border-bottom-container {
+    display: none !important;
+}
+
+.tab-border-top-container {
+    display: none !important;
+}
+
+/* More tabs button (overflow) */
+.editor-actions .codicon,
+.tabs-and-actions-container .codicon:not(.codicon-close) {
+    color: #bc9abc !important;
+    opacity: 0.7 !important;
+    background-color: rgba(70, 70, 90, 0.3) !important;
+    border-radius: 6px !important;
+    padding: 4px !important;
+}
+
+.editor-actions .codicon:hover,
+.tabs-and-actions-container .codicon:not(.codicon-close):hover {
+    opacity: 1 !important;
+    background-color: rgba(70, 70, 90, 0.5) !important;
+}
+
+/* Scrollbar thumb */
+.monaco-scrollable-element > .scrollbar > .slider {
+    background: rgba(188, 154, 188, 0.5) !important;
+    width: 4px !important;
+    border-radius: 4px !important;
+}
+
+/* Editor Cursor */
+.monaco-editor .cursor {
+    background-color: #bc9abc !important;
+    width: 2px !important;
+    transition: opacity 0.2s ease !important;
+}
+
+/* Selection highlight */
+.monaco-editor .selected-text {
+    background-color: rgba(188, 154, 188, 0.25) !important;
+}
+
+/* Active line highlight */
+.monaco-editor .view-overlays .current-line {
+    border: none !important;
+    background-color: rgba(188, 154, 188, 0.05) !important;
+}
+
+/* Activity Bar Enhancement */
+.monaco-workbench .activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item.checked .active-item-indicator:before {
+    border-left-color: #bc9abc !important;
+}
+
+.monaco-workbench .activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item.checked:before {
+    background-color: rgba(188, 154, 188, 0.2) !important;
+}
+
+/* Status Bar Enhancement */
+.monaco-workbench .part.statusbar {
+    background-color: #1e1e2e !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.03) !important;
+    height: 22px !important;
+}
+
+.monaco-workbench .part.statusbar .statusbar-item {
+    font-family: 'Geist Mono', monospace !important;
+    font-size: 12px !important;
+    padding: 0 8px !important;
+}
+
+/* Editor Group Drop Overlay (when dragging tabs) */
+.monaco-workbench>.editor-group-container>.editor-group-dropoverlay {
+    background-color: rgba(188, 154, 188, 0.2) !important;
+    border: 2px dashed rgba(188, 154, 188, 0.4) !important;
+    border-radius: 8px !important;
+}
+
+/* Remove modified tab indicators and use custom styling */
+.monaco-decoration-itemColor-kkyaq5,
+.monaco-decoration-itemBadge-kkyaq5,
+.monaco-decoration-iconBadge-kkyaq5 {
+    position: relative;
+}
+
+.monaco-decoration-itemColor-kkyaq5::after,
+.monaco-decoration-itemBadge-kkyaq5::after {
+    content: '•';
+    color: #bc9abc !important;
+    margin-left: 5px;
+    font-size: 14px;
+}
