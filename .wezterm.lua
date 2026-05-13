@@ -1,8 +1,16 @@
 local wezterm = require 'wezterm'
+local act = wezterm.action
 local config = {}
 
 -- https://wezfurlong.org/wezterm/config/lua/wezterm/target_triple.html
 local is_windows = wezterm.target_triple == 'x86_64-pc-windows-msvc'
+
+-- Set default shell to PowerShell on Windows
+if is_windows then
+  config.default_prog = { 'powershell.exe' }
+  -- Alternative: Use PowerShell Core (pwsh) if installed
+  -- config.default_prog = { 'pwsh.exe' }
+end
 
 config.color_schemes = {
     ['Guweiz_Dark'] = {
@@ -136,6 +144,196 @@ config.window_frame = {
   inactive_titlebar_bg = '#1a1a1a',
 }
 
+-- ============================================================================
+-- ENHANCED KEYBINDINGS FOR MAC AND WINDOWS
+-- ============================================================================
+
+config.keys = {
+  -- TAB MANAGEMENT
+  -- Create new tab (works on both Mac and Windows)
+  { key = 't', mods = 'CMD', action = act.SpawnTab 'CurrentPaneDomain' },
+  { key = 't', mods = 'CTRL|SHIFT', action = act.SpawnTab 'CurrentPaneDomain' },
+
+  -- Close current tab
+  { key = 'w', mods = 'CMD', action = act.CloseCurrentTab { confirm = true } },
+  { key = 'w', mods = 'CTRL|SHIFT', action = act.CloseCurrentTab { confirm = true } },
+
+  -- Navigate tabs
+  { key = 'Tab', mods = 'CTRL', action = act.ActivateTabRelative(1) },
+  { key = 'Tab', mods = 'CTRL|SHIFT', action = act.ActivateTabRelative(-1) },
+  { key = ']', mods = 'CMD', action = act.ActivateTabRelative(1) },
+  { key = '[', mods = 'CMD', action = act.ActivateTabRelative(-1) },
+
+  -- Jump to specific tabs (1-9)
+  { key = '1', mods = 'CMD', action = act.ActivateTab(0) },
+  { key = '2', mods = 'CMD', action = act.ActivateTab(1) },
+  { key = '3', mods = 'CMD', action = act.ActivateTab(2) },
+  { key = '4', mods = 'CMD', action = act.ActivateTab(3) },
+  { key = '5', mods = 'CMD', action = act.ActivateTab(4) },
+  { key = '6', mods = 'CMD', action = act.ActivateTab(5) },
+  { key = '7', mods = 'CMD', action = act.ActivateTab(6) },
+  { key = '8', mods = 'CMD', action = act.ActivateTab(7) },
+  { key = '9', mods = 'CMD', action = act.ActivateTab(8) },
+
+  -- Windows alternatives
+  { key = '1', mods = 'ALT', action = act.ActivateTab(0) },
+  { key = '2', mods = 'ALT', action = act.ActivateTab(1) },
+  { key = '3', mods = 'ALT', action = act.ActivateTab(2) },
+  { key = '4', mods = 'ALT', action = act.ActivateTab(3) },
+  { key = '5', mods = 'ALT', action = act.ActivateTab(4) },
+  { key = '6', mods = 'ALT', action = act.ActivateTab(5) },
+  { key = '7', mods = 'ALT', action = act.ActivateTab(6) },
+  { key = '8', mods = 'ALT', action = act.ActivateTab(7) },
+  { key = '9', mods = 'ALT', action = act.ActivateTab(8) },
+
+  -- PANE MANAGEMENT
+  -- Split panes
+  { key = 'd', mods = 'CMD', action = act.SplitHorizontal { domain = 'CurrentPaneDomain' } },
+  { key = 'd', mods = 'CMD|SHIFT', action = act.SplitVertical { domain = 'CurrentPaneDomain' } },
+  { key = 'd', mods = 'CTRL|SHIFT', action = act.SplitHorizontal { domain = 'CurrentPaneDomain' } },
+  { key = 'd', mods = 'CTRL|ALT', action = act.SplitVertical { domain = 'CurrentPaneDomain' } },
+
+  -- Close pane
+  { key = 'w', mods = 'CMD|SHIFT', action = act.CloseCurrentPane { confirm = true } },
+  { key = 'w', mods = 'CTRL|ALT', action = act.CloseCurrentPane { confirm = true } },
+
+  -- Navigate panes with arrow keys
+  { key = 'LeftArrow', mods = 'CMD|SHIFT', action = act.ActivatePaneDirection 'Left' },
+  { key = 'RightArrow', mods = 'CMD|SHIFT', action = act.ActivatePaneDirection 'Right' },
+  { key = 'UpArrow', mods = 'CMD|SHIFT', action = act.ActivatePaneDirection 'Up' },
+  { key = 'DownArrow', mods = 'CMD|SHIFT', action = act.ActivatePaneDirection 'Down' },
+
+  { key = 'LeftArrow', mods = 'CTRL|ALT', action = act.ActivatePaneDirection 'Left' },
+  { key = 'RightArrow', mods = 'CTRL|ALT', action = act.ActivatePaneDirection 'Right' },
+  { key = 'UpArrow', mods = 'CTRL|ALT', action = act.ActivatePaneDirection 'Up' },
+  { key = 'DownArrow', mods = 'CTRL|ALT', action = act.ActivatePaneDirection 'Down' },
+
+  -- Resize panes
+  { key = 'LeftArrow', mods = 'CMD|CTRL', action = act.AdjustPaneSize { 'Left', 5 } },
+  { key = 'RightArrow', mods = 'CMD|CTRL', action = act.AdjustPaneSize { 'Right', 5 } },
+  { key = 'UpArrow', mods = 'CMD|CTRL', action = act.AdjustPaneSize { 'Up', 5 } },
+  { key = 'DownArrow', mods = 'CMD|CTRL', action = act.AdjustPaneSize { 'Down', 5 } },
+
+  { key = 'LeftArrow', mods = 'CTRL|SHIFT|ALT', action = act.AdjustPaneSize { 'Left', 5 } },
+  { key = 'RightArrow', mods = 'CTRL|SHIFT|ALT', action = act.AdjustPaneSize { 'Right', 5 } },
+  { key = 'UpArrow', mods = 'CTRL|SHIFT|ALT', action = act.AdjustPaneSize { 'Up', 5 } },
+  { key = 'DownArrow', mods = 'CTRL|SHIFT|ALT', action = act.AdjustPaneSize { 'Down', 5 } },
+
+  -- Zoom pane (toggle fullscreen for current pane)
+  { key = 'z', mods = 'CMD', action = act.TogglePaneZoomState },
+  { key = 'z', mods = 'CTRL|SHIFT', action = act.TogglePaneZoomState },
+
+  -- COPY/PASTE
+  { key = 'c', mods = 'CMD', action = act.CopyTo 'Clipboard' },
+  { key = 'v', mods = 'CMD', action = act.PasteFrom 'Clipboard' },
+  { key = 'c', mods = 'CTRL|SHIFT', action = act.CopyTo 'Clipboard' },
+  { key = 'v', mods = 'CTRL|SHIFT', action = act.PasteFrom 'Clipboard' },
+
+  -- SEARCH
+  { key = 'f', mods = 'CMD', action = act.Search 'CurrentSelectionOrEmptyString' },
+  { key = 'f', mods = 'CTRL|SHIFT', action = act.Search 'CurrentSelectionOrEmptyString' },
+
+  -- SCROLLBACK
+  { key = 'k', mods = 'CMD', action = act.ClearScrollback 'ScrollbackAndViewport' },
+  { key = 'k', mods = 'CTRL|SHIFT', action = act.ClearScrollback 'ScrollbackAndViewport' },
+
+  { key = 'PageUp', mods = 'SHIFT', action = act.ScrollByPage(-1) },
+  { key = 'PageDown', mods = 'SHIFT', action = act.ScrollByPage(1) },
+
+  { key = 'UpArrow', mods = 'SHIFT', action = act.ScrollByLine(-1) },
+  { key = 'DownArrow', mods = 'SHIFT', action = act.ScrollByLine(1) },
+
+  -- FONT SIZE
+  { key = '=', mods = 'CMD', action = act.IncreaseFontSize },
+  { key = '-', mods = 'CMD', action = act.DecreaseFontSize },
+  { key = '0', mods = 'CMD', action = act.ResetFontSize },
+
+  { key = '=', mods = 'CTRL', action = act.IncreaseFontSize },
+  { key = '-', mods = 'CTRL', action = act.DecreaseFontSize },
+  { key = '0', mods = 'CTRL', action = act.ResetFontSize },
+
+  -- COMMAND PALETTE
+  { key = 'p', mods = 'CMD|SHIFT', action = act.ActivateCommandPalette },
+  { key = 'p', mods = 'CTRL|SHIFT', action = act.ActivateCommandPalette },
+
+  -- QUICK SELECT MODE (for selecting URLs, hashes, etc.)
+  { key = ' ', mods = 'CMD|SHIFT', action = act.QuickSelect },
+  { key = ' ', mods = 'CTRL|SHIFT', action = act.QuickSelect },
+
+  -- COPY MODE (vim-like navigation)
+  { key = 'x', mods = 'CMD|SHIFT', action = act.ActivateCopyMode },
+  { key = 'x', mods = 'CTRL|SHIFT', action = act.ActivateCopyMode },
+
+  -- RELOAD CONFIG
+  { key = 'r', mods = 'CMD|SHIFT', action = act.ReloadConfiguration },
+  { key = 'r', mods = 'CTRL|SHIFT', action = act.ReloadConfiguration },
+
+  -- TOGGLE FULLSCREEN
+  { key = 'Enter', mods = 'ALT', action = act.ToggleFullScreen },
+  { key = 'f', mods = 'CMD|CTRL', action = act.ToggleFullScreen },
+
+  -- RENAME TAB
+  { key = 'e', mods = 'CMD|SHIFT', action = act.PromptInputLine {
+      description = 'Enter new name for tab',
+      action = wezterm.action_callback(function(window, pane, line)
+        if line then
+          window:active_tab():set_title(line)
+        end
+      end),
+    },
+  },
+  { key = 'e', mods = 'CTRL|SHIFT', action = act.PromptInputLine {
+      description = 'Enter new name for tab',
+      action = wezterm.action_callback(function(window, pane, line)
+        if line then
+          window:active_tab():set_title(line)
+        end
+      end),
+    },
+  },
+
+  -- SHOW LAUNCHER (workspace/domain selector)
+  { key = 'l', mods = 'CMD|SHIFT', action = act.ShowLauncher },
+  { key = 'l', mods = 'CTRL|SHIFT', action = act.ShowLauncher },
+}
+
+-- ============================================================================
+-- LEADER KEY BINDINGS (activated by pressing CMD+/ or CTRL+/)
+-- ============================================================================
+
+config.leader = { key = '/', mods = is_windows and 'CTRL' or 'CMD', timeout_milliseconds = 1000 }
+
+local leader_keys = {
+  -- Split with leader
+  { key = '|', mods = 'LEADER|SHIFT', action = act.SplitHorizontal { domain = 'CurrentPaneDomain' } },
+  { key = '-', mods = 'LEADER', action = act.SplitVertical { domain = 'CurrentPaneDomain' } },
+
+  -- Rotate panes
+  { key = 'r', mods = 'LEADER', action = act.RotatePanes 'Clockwise' },
+  { key = 'R', mods = 'LEADER|SHIFT', action = act.RotatePanes 'CounterClockwise' },
+
+  -- Swap active pane
+  { key = 's', mods = 'LEADER', action = act.PaneSelect { mode = 'SwapWithActive' } },
+
+  -- Show pane selection
+  { key = 'p', mods = 'LEADER', action = act.PaneSelect },
+
+  -- Close pane
+  { key = 'x', mods = 'LEADER', action = act.CloseCurrentPane { confirm = true } },
+
+  -- Zoom pane
+  { key = 'z', mods = 'LEADER', action = act.TogglePaneZoomState },
+}
+
+-- Add leader keys to main keys table
+for _, key in ipairs(leader_keys) do
+  table.insert(config.keys, key)
+end
+
+-- ============================================================================
+-- PROCESS ICONS AND TAB FORMATTING
+-- ============================================================================
+
 local process_icons = {
   ['docker'] = wezterm.nerdfonts.linux_docker,
   ['docker-compose'] = wezterm.nerdfonts.linux_docker,
@@ -153,8 +351,12 @@ local process_icons = {
   ['node'] = wezterm.nerdfonts.dev_nodejs,
   ['go'] = wezterm.nerdfonts.seti_go,
   ['python3'] = '',
+  ['python'] = '',
   ['zsh'] = wezterm.nerdfonts.dev_terminal,
   ['bash'] = wezterm.nerdfonts.cod_terminal_bash,
+  ['cmd'] = wezterm.nerdfonts.cod_terminal_cmd,
+  ['pwsh'] = wezterm.nerdfonts.cod_terminal_powershell,
+  ['powershell'] = wezterm.nerdfonts.cod_terminal_powershell,
   ['htop'] = wezterm.nerdfonts.mdi_chart_donut_variant,
   ['cargo'] = wezterm.nerdfonts.dev_rust,
   ['sudo'] = wezterm.nerdfonts.fa_hashtag,
