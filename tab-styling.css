@@ -1,9 +1,20 @@
 /* Tab Bar Styling */
+:root {
+    --vscode-bg: #090b0c;
+    --vscode-surface: #161b1d;
+    --vscode-surface-soft: rgba(34, 41, 43, 0.2);
+    --vscode-accent: #00bba7;
+    --vscode-accent-muted: #005f5a;
+    --vscode-fg: #f9fbfb;
+    --vscode-muted: #9ca8ab;
+    --vscode-border-subtle: rgba(255, 255, 255, 0.05);
+}
+
 .tabs-container {
     height: 45px !important;
     padding: 0 8px !important;
-    background-color: #1e1e2e !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background-color: var(--vscode-bg) !important;
+    border-bottom: 1px solid var(--vscode-border-subtle) !important;
 }
 
 /* Individual Tab Styling */
@@ -13,7 +24,7 @@
     border-radius: 10px !important;
     padding: 0 12px !important;
     border: none !important;
-    background-color: rgba(70, 70, 90, 0.2) !important;
+    background-color: var(--vscode-surface-soft) !important;
     transition: all 0.2s ease !important;
 }
 
@@ -24,7 +35,7 @@
 
 /* Active Tab */
 .tab.active, .tab.selected {
-    background-color: rgba(188, 154, 188, 0.15) !important;
+    background-color: color-mix(in srgb, var(--vscode-accent-muted) 15%, transparent) !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
 }
 
@@ -37,24 +48,24 @@
     transform: translateX(-50%);
     width: 30%;
     height: 2px;
-    background-color: #bc9abc !important;
+    background-color: var(--vscode-accent) !important;
     border-radius: 2px;
 }
 
 /* Hover effect for tabs */
 .tab:hover:not(.active):not(.selected) {
-    background-color: rgba(188, 154, 188, 0.08) !important;
+    background-color: color-mix(in srgb, var(--vscode-accent-muted) 8%, transparent) !important;
 }
 
 /* Tab labels */
 .monaco-icon-label {
-    font-family: 'Geist Mono', monospace !important;
+    font-family: 'MonoLisa', monospace !important;
     font-size: 12px !important;
 }
 
 /* Active tab label */
 .tab.active .label-name, .tab.selected .label-name {
-    color: #bc9abc !important;
+    color: var(--vscode-accent) !important;
     font-weight: 500 !important;
 }
 
@@ -78,7 +89,7 @@
 
 /* Editor Group Header (Title bar) */
 .title.tabs {
-    background-color: #1e1e2e !important;
+    background-color: var(--vscode-bg) !important;
     border: none !important;
     height: 45px !important;
 }
@@ -95,9 +106,9 @@
 /* More tabs button (overflow) */
 .editor-actions .codicon,
 .tabs-and-actions-container .codicon:not(.codicon-close) {
-    color: #bc9abc !important;
+    color: var(--vscode-accent) !important;
     opacity: 0.7 !important;
-    background-color: rgba(70, 70, 90, 0.3) !important;
+    background-color: color-mix(in srgb, var(--vscode-surface) 30%, transparent) !important;
     border-radius: 6px !important;
     padding: 4px !important;
 }
@@ -105,60 +116,60 @@
 .editor-actions .codicon:hover,
 .tabs-and-actions-container .codicon:not(.codicon-close):hover {
     opacity: 1 !important;
-    background-color: rgba(70, 70, 90, 0.5) !important;
+    background-color: color-mix(in srgb, var(--vscode-surface) 50%, transparent) !important;
 }
 
 /* Scrollbar thumb */
 .monaco-scrollable-element > .scrollbar > .slider {
-    background: rgba(188, 154, 188, 0.5) !important;
+    background: color-mix(in srgb, var(--vscode-accent-muted) 50%, transparent) !important;
     width: 4px !important;
     border-radius: 4px !important;
 }
 
 /* Editor Cursor */
 .monaco-editor .cursor {
-    background-color: #bc9abc !important;
+    background-color: var(--vscode-accent) !important;
     width: 2px !important;
     transition: opacity 0.2s ease !important;
 }
 
 /* Selection highlight */
 .monaco-editor .selected-text {
-    background-color: rgba(188, 154, 188, 0.25) !important;
+    background-color: color-mix(in srgb, var(--vscode-accent-muted) 25%, transparent) !important;
 }
 
 /* Active line highlight */
 .monaco-editor .view-overlays .current-line {
     border: none !important;
-    background-color: rgba(188, 154, 188, 0.05) !important;
+    background-color: color-mix(in srgb, var(--vscode-accent-muted) 5%, transparent) !important;
 }
 
 /* Activity Bar Enhancement */
 .monaco-workbench .activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item.checked .active-item-indicator:before {
-    border-left-color: #bc9abc !important;
+    border-left-color: var(--vscode-accent) !important;
 }
 
 .monaco-workbench .activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item.checked:before {
-    background-color: rgba(188, 154, 188, 0.2) !important;
+    background-color: color-mix(in srgb, var(--vscode-accent-muted) 20%, transparent) !important;
 }
 
 /* Status Bar Enhancement */
 .monaco-workbench .part.statusbar {
-    background-color: #1e1e2e !important;
+    background-color: var(--vscode-bg) !important;
     border-top: 1px solid rgba(255, 255, 255, 0.03) !important;
     height: 22px !important;
 }
 
 .monaco-workbench .part.statusbar .statusbar-item {
-    font-family: 'Geist Mono', monospace !important;
+    font-family: 'MonoLisa', monospace !important;
     font-size: 12px !important;
     padding: 0 8px !important;
 }
 
 /* Editor Group Drop Overlay (when dragging tabs) */
 .monaco-workbench>.editor-group-container>.editor-group-dropoverlay {
-    background-color: rgba(188, 154, 188, 0.2) !important;
-    border: 2px dashed rgba(188, 154, 188, 0.4) !important;
+    background-color: color-mix(in srgb, var(--vscode-accent-muted) 20%, transparent) !important;
+    border: 2px dashed color-mix(in srgb, var(--vscode-accent-muted) 40%, transparent) !important;
     border-radius: 8px !important;
 }
 
@@ -172,7 +183,7 @@
 .monaco-decoration-itemColor-kkyaq5::after,
 .monaco-decoration-itemBadge-kkyaq5::after {
     content: '•';
-    color: #bc9abc !important;
+    color: var(--vscode-accent) !important;
     margin-left: 5px;
     font-size: 14px;
 }

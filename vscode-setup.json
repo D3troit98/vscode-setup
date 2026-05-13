@@ -1,32 +1,27 @@
 {
-    "terminal.integrated.env.windows": {},
-    "editor.formatOnSaveMode": "modifications",
+    "editor.copyWithSyntaxHighlighting": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.emptySelectionClipboard": false,
     "workbench.editor.enablePreview": false,
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "console-ninja.featureSet": "Community",
-    "git.autofetch": true,
-    "search.useReplacePreview": false,
-    "terminal.integrated.env.linux": {},
-    "typescript.updateImportsOnFileMove.enabled": "always",
-    "javascript.updateImportsOnFileMove.enabled": "always",
-    "[go]": {
-        "editor.defaultFormatter": "golang.go"
-    },
-    "[c]": {
-        "editor.defaultFormatter": "ms-vscode.cpptools"
-    },
-    "prisma.showPrismaDataPlatformNotification": false,
-    "go.toolsManagement.autoUpdate": true,
-    "[python]": {
-        "editor.defaultFormatter": "ms-python.black-formatter"
-    },
-    "dotenv.enableAutocloaking": false,
-    "breadcrumbs.enabled": true,
+    "window.newWindowDimensions": "inherit",
+    "editor.multiCursorModifier": "ctrlCmd",
+    "files.trimTrailingWhitespace": true,
+    "diffEditor.renderSideBySide": false,
+    "editor.detectIndentation": false,
+    "window.nativeFullScreen": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "workbench.editor.showTabs": "multiple",
+    "editor.minimap.enabled": true,
+    "editor.lineNumbers": "on",
+    "editor.guides.indentation": false,
+
+    "breadcrumbs.enabled": false,
     "scm.diffDecorations": "none",
     "editor.hover.delay": 1500,
-    "editor.hover.enabled": true,
+    "editor.hover.enabled": "on",
     "editor.matchBrackets": "never",
-    "workbench.tips.enabled": false,
+    "workbench.tips.enabled": true,
     "editor.colorDecorators": true,
     "git.decorations.enabled": true,
     "workbench.startupEditor": "none",
@@ -35,23 +30,32 @@
     "editor.overviewRulerBorder": false,
     "editor.renderLineHighlight": "none",
     "editor.occurrencesHighlight": "off",
-    "problems.decorations.enabled": false,
+    "problems.decorations.enabled": true,
     "editor.renderControlCharacters": false,
     "editor.hideCursorInOverviewRuler": true,
-    "editor.gotoLocation.multipleReferences": "goto",
     "editor.gotoLocation.multipleDefinitions": "goto",
     "editor.gotoLocation.multipleDeclarations": "goto",
     "workbench.editor.enablePreviewFromQuickOpen": false,
     "editor.gotoLocation.multipleImplementations": "goto",
     "editor.gotoLocation.multipleTypeDefinitions": "goto",
-    "editor.fontFamily": "Geist Mono, JetBrains Mono, Fira Code",
+
+    // Typography
+    "editor.fontFamily": "'MonoLisa', 'JetBrains Mono', 'Geist Mono', 'Fira Code', monospace",
+    "editor.fontSize": 17,
+    "editor.fontWeight": "400",
+    "editor.lineHeight": 30,
+    "editor.letterSpacing": 0.2,
     "editor.suggestFontSize": 16,
-    "editor.suggestLineHeight": 30,
-    "terminal.integrated.lineHeight": 1.5,
+    "editor.suggestLineHeight": 28,
+    "terminal.integrated.fontFamily": "'MonoLisa', 'JetBrains Mono', 'Geist Mono', monospace",
     "terminal.integrated.fontSize": 16,
+    "terminal.integrated.lineHeight": 1.45,
+
     "search.useIgnoreFiles": false,
     "search.exclude": {
+        // Hide everything in /vendor, except the "laravel" and "livewire" folder.
         "**/vendor/{[^l],?[^ai]}*": true,
+        // Hide everything in /public, except "index.php"
         "**/public/{[^i],?[^n]}*": true,
         "**/node_modules": true,
         "**/dist": true,
@@ -61,6 +65,11 @@
         "storage": true,
         ".phpunit.result.cache": true
     },
+
+    /**
+    * Code
+    **/
+    // Include "-" in word selection.
     "editor.wordSeparators": "`~!@#%^&*()=+[{]}\\|;:'\",.<>/?",
     "emmet.includeLanguages": {
         "blade": "html",
@@ -70,39 +79,42 @@
         "javascript": "html"
     },
     "files.associations": {
-        "*.embeddedhtml": "html",
         ".php_cs": "php",
         ".php_cs.dist": "php",
-        ".env*": "dotenv",
-        "*.scss": "scss"
+        ".env*": "dotenv"
     },
-    "scss.validate": false,
-    "tailwindCSS.experimental.classRegex": [
-        [
-            "class\\s*:\\s*[\"'`]([^\"'`]+)[\"'`]",
-            1
-        ]
-    ],
+
+    /**
+    * PHP
+    **/
+    "php.suggest.basic": false,
+
+    /**
+    * Prettier
+    **/
     "[javascript]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.defaultFormatter": "oxc.oxc-vscode",
         "editor.formatOnSave": true
     },
     "[typescriptreact]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
+       "editor.defaultFormatter": "rvest.vs-code-prettier-eslint",
         "editor.formatOnSave": true
     },
     "[tailwindcss]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.defaultFormatter": "oxc.oxc-vscode",
         "editor.formatOnSave": true
     },
     "[vue]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.defaultFormatter": "oxc.oxc-vscode",
         "editor.formatOnSave": true
     },
     "[javascriptreact]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode",
         "editor.formatOnSave": true
     },
+    "editor.codeActionsOnSave": {
+        "source.fixAll.oxc": "explicit"
+  },
     "prettier.requireConfig": true,
     "prettier.useEditorConfig": false,
     "explorer.sortOrder": "type",
@@ -110,14 +122,18 @@
     "vetur.format.options.tabSize": 4,
     "workbench.tree.indent": 15,
     "[html]": {
-        "editor.defaultFormatter": "apility.beautify-blade",
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
         "editor.formatOnSave": true
     },
+
     "editor.wordWrapColumn": 120,
     "files.autoSave": "off",
     "[css]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.defaultFormatter": "oxc.oxc-vscode",
         "editor.formatOnSave": true
+    },
+    "editor.quickSuggestions": {
+        "strings": true
     },
     "[jsonc]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -128,10 +144,10 @@
     "security.workspace.trust.untrustedFiles": "open",
     "editor.linkedEditing": true,
     "editor.formatOnSave": false,
+    // "editor.fontLigatures": false,
     "editor.fontLigatures": "'ss01', 'ss02', 'ss03', 'ss04', 'ss05', 'ss06', 'ss07', 'ss08', 'calt', 'dlig'",
     "diffEditor.wordWrap": "on",
     "notebook.output.wordWrap": true,
-    "editor.fontSize": 16,
     "editor.minimap.maxColumn": 250,
     "codesnap.containerPadding": "8em",
     "codesnap.boxShadow": "rgba(0, 0, 0, 0.55) 0px 12px 24px",
@@ -140,33 +156,157 @@
     "chat.editor.wordWrap": "on",
     "editor.wordWrap": "wordWrapColumn",
     "[php]": {
-        "editor.defaultFormatter": "bmewburn.vscode-intelephense-client"
+        "editor.defaultFormatter": "oxc.oxc-vscode"
     },
     "tailwindCSS.includeLanguages": {
-        "plaintext": "html",
-        "javascript": "javascriptreact",
-        "typescript": "typescriptreact"
+        "plaintext": "html"
     },
-    "tailwindCSS.experimental.configFile": "./tailwind.config.js",
-    "editor.quickSuggestions": {
-        "strings": true
-    },
-    "[typescript]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
-    },
-    "editor.fontWeight": "400",
-    "workbench.activityBar.location": "hidden",
-    "workbench.statusBar.visible": false,
+    "tailwindCSS.experimental.configFile": null,
+    "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
+    "workbench.statusBar.visible": true,
     "editor.inlineSuggest.suppressSuggestions": true,
-    "codesnap.backgroundColor": "#FFC540",
+    "codesnap.backgroundColor": "#090b0c",
     "codesnap.showLineNumbers": false,
     "codesnap.roundedCorners": true,
-    "editor.padding.top": 16,
+    "editor.padding.top": 18,
     "editor.cursorBlinking": "solid",
     "editor.stickyScroll.enabled": false,
-    "editor.lineHeight": 32,
-    "editor.inlineSuggest.enabled": true,
+    // Theme: deep teal surfaces borrowed from the OKLCH palette above, with
+    // bright aqua as the primary accent and green/yellow for syntax contrast.
+    "workbench.colorTheme": "Rosé Pine Moon",
+    "workbench.preferredDarkColorTheme": "Rosé Pine Moon",
+    "workbench.preferredLightColorTheme": "Rosé Pine Dawn",
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#090b0c",
+        "activityBar.foreground": "#f9fbfb",
+        "activityBar.inactiveForeground": "#9ca8ab",
+        "activityBarBadge.background": "#005f5a",
+        "activityBarBadge.foreground": "#e8fffb",
+        "badge.background": "#005f5a",
+        "badge.foreground": "#e8fffb",
+        "breadcrumb.background": "#090b0c",
+        "button.background": "#005f5a",
+        "button.foreground": "#e8fffb",
+        "button.hoverBackground": "#00776f",
+        "checkbox.background": "#161b1d",
+        "checkbox.border": "#303a3d",
+        "checkbox.foreground": "#f9fbfb",
+        "commandCenter.background": "#090b0c",
+        "commandCenter.border": "#22292b",
+        "commandCenter.foreground": "#d8eeee",
+        "descriptionForeground": "#9ca8ab",
+        "dropdown.background": "#161b1d",
+        "dropdown.border": "#303a3d",
+        "dropdown.foreground": "#f9fbfb",
+        "editor.background": "#090b0c",
+        "editor.foreground": "#f9fbfb",
+        "editor.findMatchBackground": "#005f5a66",
+        "editor.findMatchBorder": "#00bba7",
+        "editor.findMatchHighlightBackground": "#005f5a33",
+        "editor.foldBackground": "#161b1d80",
+        "editor.lineHighlightBackground": "#161b1d80",
+        "editor.selectionBackground": "#005f5a44",
+        "editor.selectionHighlightBackground": "#005f5a22",
+        "editorCursor.foreground": "#00bba7",
+        "editorGroup.border": "#161b1d",
+        "editorGroupHeader.tabsBackground": "#090b0c",
+        "editorGutter.addedBackground": "#55d88f",
+        "editorGutter.background": "#090b0c",
+        "editorGutter.deletedBackground": "#ff6467",
+        "editorGutter.modifiedBackground": "#00bba7",
+        "editorLineNumber.activeForeground": "#00bba7",
+        "editorLineNumber.foreground": "#67787c",
+        "editorOverviewRuler.border": "#090b0c",
+        "editorWidget.background": "#161b1d",
+        "editorWidget.border": "#303a3d",
+        "errorForeground": "#ff6467",
+        "focusBorder": "#005f5a",
+        "foreground": "#f9fbfb",
+        "input.background": "#161b1d",
+        "input.border": "#303a3d",
+        "input.foreground": "#f9fbfb",
+        "input.placeholderForeground": "#9ca8ab",
+        "inputOption.activeBackground": "#005f5a33",
+        "inputOption.activeBorder": "#005f5a",
+        "list.activeSelectionBackground": "#005f5a33",
+        "list.activeSelectionForeground": "#e8fffb",
+        "list.focusBackground": "#005f5a2b",
+        "list.highlightForeground": "#00bba7",
+        "list.hoverBackground": "#161b1d",
+        "list.inactiveSelectionBackground": "#161b1d",
+        "menu.background": "#161b1d",
+        "menu.foreground": "#f9fbfb",
+        "menu.selectionBackground": "#005f5a33",
+        "minimap.background": "#090b0c",
+        "minimap.selectionHighlight": "#005f5a55",
+        "panel.background": "#090b0c",
+        "panel.border": "#161b1d",
+        "panelTitle.activeBorder": "#005f5a",
+        "panelTitle.activeForeground": "#f9fbfb",
+        "panelTitle.inactiveForeground": "#9ca8ab",
+        "peekView.border": "#005f5a",
+        "peekViewEditor.background": "#090b0c",
+        "peekViewResult.background": "#161b1d",
+        "peekViewTitle.background": "#090b0c",
+        "pickerGroup.border": "#303a3d",
+        "pickerGroup.foreground": "#55d88f",
+        "progressBar.background": "#005f5a",
+        "quickInput.background": "#161b1d",
+        "quickInput.foreground": "#f9fbfb",
+        "scrollbarSlider.activeBackground": "#00bba799",
+        "scrollbarSlider.background": "#00bba744",
+        "scrollbarSlider.hoverBackground": "#00bba766",
+        "sideBar.background": "#101517",
+        "sideBar.border": "#161b1d",
+        "sideBar.foreground": "#d8eeee",
+        "sideBarSectionHeader.background": "#161b1d",
+        "sideBarSectionHeader.border": "#263033",
+        "sideBarTitle.foreground": "#00bba7",
+        "statusBar.background": "#090b0c",
+        "statusBar.border": "#161b1d",
+        "statusBar.debuggingBackground": "#005f5a",
+        "statusBar.foreground": "#f9fbfb",
+        "statusBarItem.hoverBackground": "#161b1d",
+        "tab.activeBackground": "#090b0c",
+        "tab.activeBorderTop": "#005f5a",
+        "tab.activeForeground": "#f9fbfb",
+        "tab.border": "#161b1d",
+        "tab.hoverBackground": "#161b1d",
+        "tab.inactiveBackground": "#101517",
+        "tab.inactiveForeground": "#9ca8ab",
+        "terminal.ansiBlack": "#090b0c",
+        "terminal.ansiBlue": "#7fb7ff",
+        "terminal.ansiBrightBlack": "#67787c",
+        "terminal.ansiBrightBlue": "#b4d0ff",
+        "terminal.ansiBrightCyan": "#91ddd5",
+        "terminal.ansiBrightGreen": "#82e2b5",
+        "terminal.ansiBrightMagenta": "#f4a8ff",
+        "terminal.ansiBrightRed": "#ff8b8d",
+        "terminal.ansiBrightWhite": "#ffffff",
+        "terminal.ansiBrightYellow": "#f6dd91",
+        "terminal.ansiCyan": "#6bd6cf",
+        "terminal.ansiGreen": "#55d88f",
+        "terminal.ansiMagenta": "#00bba7",
+        "terminal.ansiRed": "#ff6467",
+        "terminal.ansiWhite": "#f9fbfb",
+        "terminal.ansiYellow": "#e7ca73",
+        "terminal.background": "#090b0c",
+        "terminal.foreground": "#f9fbfb",
+        "titleBar.activeBackground": "#090b0c",
+        "titleBar.activeForeground": "#f9fbfb",
+        "titleBar.border": "#161b1d",
+        "titleBar.inactiveBackground": "#090b0c",
+        "titleBar.inactiveForeground": "#9ca8ab",
+        "tree.indentGuidesStroke": "#263033"
+    },
     "editor.tokenColorCustomizations": {
+        "comments": "#9ca8ab",
+        "functions": "#82e2b5",
+        "keywords": "#00bba7",
+        "numbers": "#e7ca73",
+        "strings": "#55d88f",
+        "types": "#91ddd5",
+        "variables": "#f9fbfb",
         "[*Light*]": {
             "textMateRules": [
                 {
@@ -190,56 +330,118 @@
         "textMateRules": [
             {
                 "scope": [
-                    "comment",
                     "keyword",
+                    "storage.type",
+                    "storage.modifier",
+                    "keyword.control",
+                    "keyword.operator"
+                ],
+                "settings": {
+                    "foreground": "#00bba7",
+                    "fontStyle": ""
+                }
+            },
+            {
+                "scope": [
+                    "entity.name.function",
+                    "support.function",
+                    "meta.function-call",
+                    "variable.function"
+                ],
+                "settings": {
+                    "foreground": "#82e2b5",
+                    "fontStyle": ""
+                }
+            },
+            {
+                "scope": [
+                    "string",
+                    "constant.other.symbol",
+                    "markup.inline.raw"
+                ],
+                "settings": {
+                    "foreground": "#55d88f"
+                }
+            },
+            {
+                "scope": [
+                    "constant.numeric",
+                    "constant.language",
+                    "support.constant"
+                ],
+                "settings": {
+                    "foreground": "#e7ca73"
+                }
+            },
+            {
+                "scope": [
+                    "entity.name.type",
+                    "support.type",
+                    "support.class",
+                    "entity.name.tag",
+                    "entity.other.attribute-name"
+                ],
+                "settings": {
+                    "foreground": "#91ddd5"
+                }
+            },
+            {
+                "scope": [
+                    "comment",
                     "variable.language",
                     "entity.other.attribute-name.html",
-                    "entity.other.attribute-name",
-                    "keyword.control",
-                    "storage.type",
                     "comment",
                     "comment.block",
                     "comment.line"
                 ],
                 "settings": {
+                    "foreground": "#9ca8ab",
                     "fontStyle": ""
                 }
             }
         ]
     },
-    "vscode_custom_css.imports": [
-        "file:///Users/duru/Documents/vscode-setup/custom-vscode.css",
-        "file:///Users/duru/Documents/vscode-setup/vscode-script.js"
-    ],
-    "vscode_custom_css.policy": true,
-    "workbench.sideBar.location": "right",
-    "workbench.tree.enableStickyScroll": false,
-    "editor.stickyScroll.scrollWithEditor": false,
-    "workbench.colorTheme": "One Dark Pro Darker",
-    "material-icon-theme.files.color": "#42a5f5",
-    "workbench.iconTheme": "material-icon-theme",
-    "terminal.integrated.env.osx": {},
-    "editor.copyWithSyntaxHighlighting": false,
-    "diffEditor.ignoreTrimWhitespace": false,
-    "editor.emptySelectionClipboard": false,
-    "window.newWindowDimensions": "inherit",
-    "editor.multiCursorModifier": "ctrlCmd",
-    "files.trimTrailingWhitespace": true,
-    "diffEditor.renderSideBySide": false,
-    "editor.snippetSuggestions": "top",
-    "editor.detectIndentation": false,
-    "window.nativeFullScreen": true,
-    "files.insertFinalNewline": true,
-    "files.trimFinalNewlines": true,
-    "workbench.editor.showTabs": "multiple",
-    "editor.minimap.enabled": true,
-    "editor.lineNumbers": "on",
-    "editor.guides.indentation": true,
     "material-icon-theme.saturation": 0,
-    "console-ninja.allowedHosts": [
-        "localhost"
+    "vscode_custom_css.imports": [
+        "file:///Users/detroit/Documents/vscode-setup/tab-styling.css",
+        "file:///Users/detroit/Documents/vscode-setup/custom-vscode.css",
+        "file:///Users/detroit/Documents/vscode-setup/pane-styling.css",
+        "file:///Users/detroit/Documents/vscode-setup/vscode-script.js"
     ],
-    "workbench.editor.pinnedTabsOnSeparateRow": true,
-    "git.openRepositoryInParentFolders": "always",
-    "editor.unicodeHighlight.ambiguousCharacters": false
+    "workbench.sideBar.location": "right",
+    "material-icon-theme.files.color": "#00bba7",
+    "workbench.tree.enableStickyScroll": false,
+    "workbench.productIconTheme": "material-product-icons",
+    "workbench.iconTheme": "material-icon-theme",
+    "dotenv.enableAutocloaking": false,
+    "[typescript]": {
+        "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "http.systemCertificatesNode": true,
+    "geminicodeassist.displayInlineContextHint": false,
+    "diffEditor.codeLens": true,
+    "editor.codeLens": true,
+"js/ts.referencesCodeLens.enabled": true,
+"js/ts.implementationsCodeLens.enabled": true,
+"editor.gotoLocation.multipleReferences": "peek",
+    "roo-cline.debug": false,
+    "roo-cline.allowedCommands": [
+        "git log",
+        "git diff",
+        "git show"
+    ],
+    "roo-cline.deniedCommands": [],
+    "kilo-code.debug": false,
+    "kilo-code.allowedCommands": [
+        "git log",
+        "git diff",
+        "git show"
+    ],
+    "kilo-code.deniedCommands": [],
+    "chat.viewSessions.orientation": "stacked",
+    "chat.tools.terminal.autoApprove": {
+        "pnpm": true
+    },
+    "continue.enableTabAutocomplete": false,
+    "go.toolsManagement.autoUpdate": true
 }

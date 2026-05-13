@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Create and configure the new element
         const newElement = document.createElement("div");
         newElement.setAttribute('id', 'command-blur');
+        newElement.classList.add('command-blur-layer');
 
         newElement.addEventListener('click', function() {
             newElement.remove();
@@ -82,6 +83,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // Add styles for animations and effects
     const styleElement = document.createElement('style');
     styleElement.textContent = `
+        :root {
+            --vscode-accent: #00bba7;
+            --vscode-accent-muted: #005f5a;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-5px); }
             to { opacity: 1; transform: translateY(0); }
@@ -94,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         @keyframes tabPulse {
             0% { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
-            50% { box-shadow: 0 2px 12px rgba(188, 154, 188, 0.4); }
+            50% { box-shadow: 0 2px 12px color-mix(in srgb, var(--vscode-accent) 40%, transparent); }
             100% { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
         }
 
@@ -104,7 +110,14 @@ document.addEventListener('DOMContentLoaded', function() {
             100% { width: 30%; }
         }
 
+        @keyframes commandBlurIn {
+            from { opacity: 0; backdrop-filter: blur(0); }
+            to { opacity: 1; backdrop-filter: blur(8px); }
+        }
 
+        .command-blur-layer {
+            animation: commandBlurIn 0.18s ease-out;
+        }
 
         /* Smooth tab transitions */
         .tab {
@@ -199,7 +212,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         const ripple = document.createElement('div');
                         ripple.style.cssText = `
                             position: absolute;
-                            background: rgba(188, 154, 188, 0.15);
+                            background: color-mix(in srgb, var(--vscode-accent) 18%, transparent);
                             border-radius: 50%;
                             transform: scale(0);
                             animation: ripple 0.6s linear;
